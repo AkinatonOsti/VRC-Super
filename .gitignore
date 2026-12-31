@@ -1,7 +1,29 @@
+# Dependências e builds
 node_modules/
 dist/
 src-tauri/target/
 src-tauri/gen/
+
+# Ambiente e segredos
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sessão e dados locais do app (nunca versionar)
+session.json
+settings.json
+cookies*.json
+*.session
+
+# Logs e sistema
 *.log
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp

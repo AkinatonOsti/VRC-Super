@@ -1,6 +1,6 @@
 [package]
 name = "vrchub"
-version = "0.1.0"
+version = "1.0.0"
 description = "VRC Super — painel VRChat com gerenciador de projetos ALCOM/VPM integrado"
 authors = ["AkinatonOsti"]
 edition = "2021"

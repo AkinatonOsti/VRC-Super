@@ -1,358 +1,323 @@
+<div align="center">
+
+<img src="src/assets/app-icon.png" width="120" alt="Ícone do VRC Super" />
+
 # VRC Super
 
-Painel desktop do **VRChat** com gerenciador de projetos Unity/VPM
-(estilo **ALCOM**) **integrado ao próprio app** — sem depender do ALCOM
-externo. Feito com **Tauri v2 + Rust + React/TypeScript**, pensado
-primeiro para Linux (CachyOS) e também para Windows.
+**Tudo do VRChat num app só: perfil, amigos, avatares, mundos, favoritos,
+notícias, RV e um gerenciador de projetos Unity/VPM estilo ALCOM integrado.**
 
-> Projeto não-oficial, sem afiliação com o VRChat Inc. A API usada é a
-> não-oficial (`api.vrchat.cloud`), a mesma do site.
+[![Tauri](https://img.shields.io/badge/Tauri-v2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-backend-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Licença](https://img.shields.io/badge/licença-MIT-green.svg)](LICENSE)
+[![Plataformas](https://img.shields.io/badge/Linux%20%7C%20Windows-suportado-blue)](#instalação)
 
-## O que tem dentro
+> **English summary:** VRC Super is a desktop companion app for VRChat
+> (Linux & Windows) built with Tauri v2, Rust and React. It brings your
+> profile, friends, avatars, worlds, favorites, news and VR headset status
+> together, plus a built-in ALCOM-style Unity/VPM project manager — no
+> external tools needed. The interface is localized in all 15 languages
+> VRChat supports on Steam. Unofficial project, not affiliated with
+> VRChat Inc.
 
-- **Login** com usuário/senha e verificação em duas etapas (TOTP ou
-  código por e-mail). A sessão (cookies) fica salva localmente; a senha
-  nunca é guardada.
-- **Início**: seu perfil, amigos online, avatares e mundos recentes,
-  atalho para abrir o VRChat e sino de **notificações** (pedidos de
-  amizade e convites, com aceitar/ocultar).
-- **Perfil completo** (página própria, para você e para qualquer
-  pessoa): ícone com **moldura na cor do trust rank**, status, bio,
-  plataforma, data de entrada, último login, localização com botão
-  para entrar na instância, grupos, abas de avatares e mundos públicos
-  da pessoa e informações extras (links, pronomes, idiomas). No seu
-  perfil dá para editar status, descrição e bio; no dos outros, enviar
-  pedido de amizade, desfazer amizade e favoritar.
-- **Amigos**: lista com busca e filtros, mais **busca de pessoas** no
-  VRChat inteiro. Clicar em qualquer pessoa, em qualquer lugar do app,
-  abre a página de perfil dela.
-- **Avatares** como no site: abas **Meus / Favoritos / Buscar**
-  (busca pública com ordenação), cards com autor, visibilidade,
-  plataformas (PC/Quest) e data; detalhe completo com descrição, tags,
-  versão, pacotes Unity e performance; **Equipar**, favoritar e, nos
-  seus, **editar** (nome, descrição, visibilidade, tags) e **excluir**.
-- **Mundos** como no site: abas **Descobrir mundos** (primeira e
-  padrão: públicos populares, com busca integrada) / **Meus mundos** /
-  **Favoritos**, detalhe
-  com capacidade, visitas, favoritos e tags; **criar instância**
-  (pública, amigos+, amigos ou convite) e entrar; favoritar; editar e
-  excluir os seus.
-- **ALCOM completo e integrado** (página própria com abas):
-  - **Projetos**: descobre projetos Unity em `~/ALCOM/Projects`, nas
-    pastas do ALCOM/VCC e nas pastas que você adicionar; criar projeto
-    novo (Avatar, Mundo ou Vazio), duplicar, renomear e excluir;
-    badge de atualizações disponíveis; abrir no Unity (com editor
-    preferido por projeto) e abrir pasta.
-  - **Pacotes**: busca em todos os repositórios ativados e instala no
-    projeto escolhido; no detalhe do projeto, atualizar/remover um a
-    um ou **atualizar tudo**, com autor, licença e site do pacote.
-    Instalar baixa o zip do repositório, extrai em `Packages/<nome>` e
-    atualiza o `vpm-manifest.json`, incluindo `vpmDependencies`.
-  - **Repositórios recomendados** já cadastrados e ativados, com
-    interruptor para ligar/desligar cada um (desligado sai da busca e
-    das atualizações): Official e Curated do VRChat, lilxyzw (lilToon),
-    VRCFury, bd_ (Modular Avatar), d4rkpl4y3r, anatawa12 (AAO) e
-    GoGoLoco. Dá para adicionar repositórios personalizados pela URL.
-  - **Configurações do ALCOM**: pastas de projetos, editores Unity
-    detectados e caminho manual, importar pastas/repositórios das
-    configurações do ALCOM/VCC existentes e limpar o cache de índices.
-- **Notícias**: aba com os posts do blog oficial do VRChat e o status
-  dos serviços (com os componentes), buscados sem login e com cache de
-  30 minutos; se uma fonte falhar, as outras continuam aparecendo.
-- **Favoritos**: página própria reunindo amigos, avatares e mundos
-  favoritados.
-- **Configurações** simples: conta, tema (sistema, claro ou escuro),
-  cor de destaque, contato do User-Agent e sobre. Nada de configuração
-  complicada.
-- **Ctrl+K**: paleta de comandos para navegar e buscar amigos,
-  avatares, mundos e projetos.
-- Design premium claro/escuro, responsivo, skeletons, toasts e estados
-  vazios. Toda a interface em pt-BR. Sem modo de demonstração: é o app
-  de verdade, com a sua conta.
+</div>
 
-### Novidades da v3
+---
 
-- Aba **Notícias** (blog + status do VRChat) e página de **Favoritos**.
-- **Tema claro, escuro ou do sistema**, além da cor de destaque; no
-  perfil, o tema/cor da própria pessoa aparece na página dela.
-- **Indicador de VRC+** e badges no perfil, **nome do mundo** junto da
-  localização dos amigos e **notas privadas** por usuário, salvas só
-  neste computador.
+## O que é
 
-### Novidades da v4
+O **VRC Super** é um painel desktop para quem vive no VRChat e também cria
+para ele. De um lado, tudo da sua conta como no site — perfil, amigos,
+avatares, mundos, favoritos e notícias. Do outro, um gerenciador de
+projetos Unity/VPM completo, no espírito do ALCOM, **dentro do próprio
+app**: criar projeto, instalar pacotes dos repositórios, atualizar,
+fazer backup e abrir no Unity, sem depender de ferramenta externa.
 
-- Correções: coroa do VRC+ fora da foto (só o selo ao lado do nome),
-  padding/tamanhos uniformes, tags legíveis (sem `author_tag_...`),
-  estatísticas do mundo em blocos, bio e foto do perfil que não somem,
-  badges visíveis e erro de índice do lilxyzw resolvido (o arquivo
-  deles começa com BOM; o parser agora tolera).
-- **Instâncias do mundo** no detalhe, com entrar direto em cada uma.
-- **Vínculo avatar ↔ projeto ALCOM**: associe um avatar a um ou mais
-  projetos (PC, Android, iOS...); o projeto passa a mostrar a foto e
-  o nome do avatar, e a página do avatar ganha **Editar no ALCOM**.
-- **Projetos**: foto/nome do avatar vinculado, criado/modificado,
-  estrela de favorito, menu com backup (zip em `~/VRCHubBackups`),
-  abrir pasta e copiar projeto.
-- **Repositórios recomendados** com adicionar/remover do catálogo;
-  dentro do projeto dá para gerenciar repositórios, reinstalar pacote
-  e mudar a versão instalada. A aba Pacotes global é só consulta
-  (changelog/documentação), sem instalar dali.
-- **Editores Unity** editáveis: manuais, editor padrão (automático por
-  padrão) e substituição por projeto. **Barra lateral recolhível**.
+Pensado primeiro para **Linux** (desenvolvido no CachyOS) e também para
+**Windows**.
 
-### Novidades da v6
+## Capturas de tela
 
-- **Tela inicial em blocos reordenáveis**: perfil, amigos online (agora
-  em lista de uma coluna), notícias compactas, mundos fixados, avatares,
-  mundos e projetos — ordem e visibilidade em **Configurações →
-  Aparência → Blocos da tela inicial**. O botão de atualizar virou só
-  ícone.
-- **Mundos fixados**: fixe até 4 mundos (botão **Fixar** na página do
-  mundo ou alfinete no card) para entrar numa instância pública nova,
-  ver ou desfixar direto da tela inicial.
-- **Barra lateral**: expandida, seu nome fica em cima com largura toda e
-  as opções (notificações, recolher, tema, sair) embaixo; o painel de
-  notificações ancora ao lado da barra, recolhida ou não.
-- Nova página **RV** na navegação e no Ctrl+K.
+<!-- Adicione capturas em docs/screenshots/ e referencie aqui, ex.:
+![Tela inicial](docs/screenshots/inicio.png)
+![Descobrir mundos](docs/screenshots/mundos.png)
+![ALCOM integrado](docs/screenshots/alcom.png)
+-->
 
-### Novidades da v7
+*Capturas em breve.*
 
-- **Steam Link sem fio no Linux**: a página RV abre com o cartão Steam
-  Link. A sessão é detectada pelos processos do SteamVR
-  (`vrserver`/`vrmonitor`/`vrcompositor`) e pelos logs da Steam
-  (`logs/driver_vrlink.txt`, `vrserver.txt`, `vrcompositor.txt`,
-  `remote_connections.txt` e logs de remote play), com apoio da config
-  (`config/steamvr.vrsettings` e `~/.config/openvr/openvrpaths.vrpath`).
-  O SteamVR também é procurado nas bibliotecas do
-  `steamapps/libraryfolders.vdf`.
-- **Headset conectado não depende de USB**: sessão Steam Link ativa
-  conta como headset conectado (sem fio), mesmo sem modelo
-  conhecido; o USB vira só uma fonte adicional. Com o SteamVR aberto
-  e nenhum cliente detectável, a página mostra “SteamVR aberto,
-  aguardando headset”.
+## Funções
 
-> **Limite da detecção Steam Link:** não há uma API pública local do
-> Steam Link para consultar o modelo do headset, e esta versão
-> não usa uma crate OpenVR (arriscada sem necessidade). Modelo e IP do
-> cliente só aparecem quando o SteamVR os registra nos logs
-> ou na config — nunca são chutados. Se o SteamVR fechar de forma
-> anormal sem registrar a desconexão, o último evento do log pode
-> ficar desatualizado até a próxima sessão.
+### 🔐 Conta
 
-> **Sobre os temas de perfil do VRChat:** a API não-oficial nem sempre
-> expõe o tema/banner decorativo completo que o site mostra. O VRC Super
-> usa o que a API entrega (banner e cores quando presentes) e, quando
-> não vem nada, monta um gradiente a partir da cor do trust rank. Se o
-> tema de alguém não aparecer igual ao site, é limitação da API, não
-> do app.
+- Login com usuário e senha da conta VRChat.
+- Verificação em duas etapas: código de aplicativo autenticador (TOTP),
+  código por e-mail ou código de recuperação.
+- Sessão salva **só neste computador**; a senha nunca é guardada.
+- **Notificações** no sino da barra lateral: pedidos de amizade e
+  convites, com aceitar ou ocultar.
 
-### Novidades da v8
+### 🏠 Início
 
-- **Tela inicial em linhas horizontais**: amigos online, notícias,
-  mundos fixados, avatares, mundos e projetos são cards lado a lado,
-  no máximo uma linha por bloco (rola para o lado quando não cabe).
-  A ordem/visibilidade dos blocos continua em **Configurações →
-  Aparência**.
-- **Página RV reorganizada**: o topo mostra o status do dispositivo —
-  conectado (e por onde: Steam Link sem fio, USB, WiVRn…), aguardando
-  ou desconectado — com ilustração própria por família de aparelho
-  (Quest, Index, Vive, Pico ou genérico). Abaixo, só ações rápidas,
-  runtime OpenXR, serviços quando existem e sistema.
-- **Descobrir mundos**: primeira aba da página de Mundos e a que abre
-  por padrão — fileiras horizontais por categoria (Em destaque,
-  Populares, Ativos agora, Novos e notáveis, Mundos de avatar, Jogos,
-  Relaxar e socializar), cada uma com rolagem lateral e jogadores
-  online no card, e a busca integrada na mesma aba (popularidade,
-  heat, visitas, favoritos ou atualizados). Categorias sazonais do
-  site são curadoria interna e não são expostas pela API.
-- **Último dispositivo gravado**: quando um headset conecta, ele fica
-  salvo nas configurações (modelo, método, IP e última vez visto) e
-  continua aparecendo no topo da página RV mesmo desconectado.
+- Blocos em fileiras horizontais de uma linha: seu perfil, amigos
+  online, notícias, mundos fixados, meus avatares, meus mundos e
+  projetos.
+- Blocos **arrastáveis** para reordenar e com mostrar/ocultar nas
+  configurações.
+- Atualização automática a cada 30 segundos e botão de atualizar.
+- **Mudar seu status** direto da tela inicial ou da barra lateral
+  (Ativo, Pode entrar, Pergunte antes, Não perturbe, Offline + descrição).
+- Até **4 mundos fixados** para acesso rápido, com entrar direto.
 
-### Novidades da v9
+### 👤 Perfil
 
-- Blocos da tela inicial **arrastáveis** nas configurações, tela
-  inicial atualizando sozinha a cada 30s (só visível), fundo liso,
-  cards de amigos online mais altos e sino de notificações embaixo na
-  barra recolhida.
-- **Bio corrigida** nos dois sentidos (puxa do perfil e salva),
-  indicador **VRC+** com o ícone oficial amarelo e créditos completos
-  em **Configurações → Sobre** ("Criado por Akaos").
-- **Editar avatar** completo: público/privado, nome, descrição,
-  estilos primário/secundário, tags (até 10), acknowledgements,
-  Content Warnings, troca de imagem e aba Galeria — estes dois últimos
-  dependem de endpoints não documentados e avisam honestamente se a
-  API recusar. Detalhe do avatar com classificação de performance
-  simplificada por plataforma (Windows/Android/iOS) quando a API traz.
-- **Bibliotecas de favoritos**: filtrar por biblioteca, criar,
-  renomear, excluir e mover itens entre bibliotecas (tolerante à API
-  não-oficial de grupos de favoritos).
-- **Criar projeto ALCOM**: pasta padrão detectada (`~/ALCOM/Projects`
-  ou a dos seus ajustes), prévia do caminho final e instalação
-  automática dos pacotes oficiais mais recentes (Avatar:
-  `com.vrchat.base` + `com.vrchat.avatars`; Mundo: base + worlds),
-  com botão de tentar de novo se a instalação falhar.
+- Página completa, a sua e a de qualquer pessoa: foto com **moldura na
+  cor do trust rank**, selo **VRC+**, maior de 18, grupo representado,
+  pronomes e idiomas pelo nome.
+- **Bio e links** reais do perfil (lidos e gravados pelo endpoint atual
+  do VRChat), conquistas e grupos em formato compacto.
+- **Cor do perfil extraída da foto** da pessoa.
+- Onde a pessoa está agora: mundo, **nome da instância**, tipo, região
+  e botão para entrar.
+- Avatar atual, abas de avatares e mundos públicos da pessoa.
+- No seu perfil: editar status, descrição e bio. No dos outros: pedir
+  amizade, desfazer amizade, favoritar e **nota privada** salva só
+  localmente.
 
-### Novidades da v10
+### 👥 Amigos
 
-- **Novo nome: VRC Super** (antes VRCHub). O identificador do app
-  (`com.akinaton.vrchub`), as pastas de configuração/cache
-  (`~/.config/vrchub`, `~/.cache/vrchub`), a pasta de backups
-  (`~/VRCHubBackups`) e o nome do repositório continuam os mesmos,
-  então login, configurações e projetos são preservados. Ícone novo
-  e original (headset VR + “+” sobre gradiente violeta→azul).
-- **Bio de verdade corrigida**: o VRChat moveu bio, links, ícone,
-  badges e tema do perfil para `GET`/`PUT /profile/{id}` (o
-  `PUT /users/{id}` ignorava esses campos respondendo 200). Ler e
-  salvar bio/links/ícone agora usa o endpoint certo; status,
-  descrição e pronomes continuam no endpoint de usuário.
-- **Seletor de Unity ao criar projeto ALCOM**: dá para escolher a
-  versão/editor na criação — a versão vai para
-  `ProjectSettings/ProjectVersion.txt` e o editor vira o preferido
-  do projeto. Sem escolher, vale o padrão de sempre.
+- Separados por presença: **Jogando agora**, **Online na web** e
+  **Offline**, com contagens.
+- Busca e filtros, mundo atual de cada um e status.
+- Clicar em qualquer pessoa, em qualquer lugar do app, abre o perfil dela.
 
-## Idiomas
+### 🧍 Avatares
 
-O VRC Super é localizado nos **15 idiomas do VRChat na Steam**:
-English, Français, Italiano, Deutsch, Español, 日本語, Polski,
-Português (Brasil), Русский, 简体中文, 繁體中文, Українська,
-Bahasa Indonesia, 한국어 e ไทย.
+- Abas **Descobrir / Meus / Favoritos**, busca pública com ordenação.
+- Cards com autor, plataformas (PC/Quest/iOS), visibilidade, data e
+  ícone de equipado no canto.
+- Detalhe completo: descrição, tags legíveis, **performance por
+  plataforma** simplificada (Excelente → Muito ruim, com ícone e cor).
+- **Equipar** e favoritar pelo coração, escolhendo a biblioteca.
+- **Editar o seu avatar por completo**: nome, descrição, público/privado
+  (fazer público), imagem, galeria, estilos primário/secundário, até 10
+  tags, reconhecimentos e **Content Warnings**. Excluir também.
+- **Vínculo com projetos do ALCOM**: associe um avatar a vários projetos
+  (PC, Android, iOS...), veja a foto dele no projeto e use **Editar no
+  ALCOM** / abrir no Unity direto da página do avatar.
 
-O idioma é escolhido em **Configurações → Aparência → Idioma**
-(padrão: seguir o sistema, mapeado para o idioma suportado mais
-próximo) e fica salvo nas configurações. Datas, números e tempo
-relativo seguem o idioma ativo. Conteúdo de usuários (nomes, bios,
-nomes/descrições de mundos e avatares, notícias) não é traduzido.
+### 🌍 Mundos
 
-### Corrigir ou adicionar uma tradução
+- Primeira aba: **Descobrir mundos**, com categorias em fileiras como no
+  site — Em destaque, Populares, Ativos agora, Novos e notáveis, Mundos
+  de avatar, Jogos e Relaxar e socializar — cada card com jogadores
+  online. Busca integrada com ordenação.
+- Abas **Meus mundos** e **Favoritos**; fixar até 4 mundos na tela inicial.
+- Detalhe com capacidade, visitas, favoritos, tags legíveis e autor.
+- **Lista de instâncias** limpa: nome da instância ou do grupo, tipo,
+  região e pessoas — sem códigos complicados — com entrar direto.
+- **Criar instância** (pública, amigos+, amigos, convite, grupo) e entrar.
+- Editar e excluir os seus mundos.
 
-As strings ficam em `src/i18n/fragments/<grupo>.<idioma>.ts`
-(grupos: `core`, `home`, `content`, `system`), com o português
-brasileiro como fonte (`*.pt-BR.ts`, 890 chaves). Para corrigir uma
-tradução, edite o valor da chave no fragmento do idioma — mantenha os
-placeholders (`{name}`, `{count}`, …) e os pares de plural
-(`_one`/`_other`). Para adicionar um idioma novo: crie os 4 fragmentos,
-registre o código em `LANGUAGES`/`DICTS` em `src/i18n/index.ts` e
-garanta o mesmo conjunto de chaves do pt-BR (fallback:
-idioma ativo → pt-BR → en → chave).
+### ❤️ Favoritos
 
-## Rodar em desenvolvimento
+- Página própria com abas de avatares, mundos e amigos.
+- **Bibliotecas de favoritos** como no site: filtrar por biblioteca,
+  criar, renomear e excluir pelo menu ao lado da busca.
+- Coração em avatares, mundos e amigos: tocar abre o menu para remover,
+  mover de biblioteca, criar uma nova ou adicionar.
 
-### Linux (CachyOS / Arch)
+### 📰 Notícias
 
-Dependências do sistema para o Tauri:
+- Posts do blog oficial do VRChat e status dos serviços, com cache e
+  atualização manual. Se uma fonte falhar, as outras continuam.
+
+### 🛠️ ALCOM integrado
+
+Gerenciador de projetos Unity/VPM completo, sem precisar do ALCOM externo:
+
+- **Projetos**: descoberta automática em `~/ALCOM/Projects` e nas pastas
+  do ALCOM/VCC, foto e nome do avatar vinculado, ícones de plataforma,
+  versão da Unity, pacotes e datas, estrela de favorito e menu com
+  **backup em zip**, abrir pasta, copiar, renomear e excluir.
+- **Criar projeto** Avatar, Mundo ou Vazio já na pasta padrão detectada,
+  com **escolha da versão/editor Unity** e instalação automática dos
+  **pacotes oficiais** (Avatar: SDK Base + Avatars; Mundo: SDK Base +
+  Worlds), com dependências.
+- **Dentro do projeto, só os pacotes instalados**: atualizar, reinstalar,
+  mudar versão, remover, changelog, documentação e atualizar tudo.
+  Adicionar pacote com lista navegável de todos os repositórios
+  ativados, sem precisar pesquisar antes.
+- **Pacotes** (consulta global): versões, autor, licença, changelog e
+  documentação, e em quais projetos está instalado.
+- **Repositórios**: os 8 recomendados já cadastrados — Official e
+  Curated do VRChat, lilxyzw (lilToon), VRCFury, bd_ (Modular Avatar),
+  d4rkpl4y3r, anatawa12 (AAO) e GoGoLoco — com adicionar/remover,
+  ligar/desligar e repositórios personalizados por URL.
+- **Configurações do ALCOM** em aba própria nas configurações do app:
+  pastas de projetos, editores Unity detectados e manuais, editor padrão
+  automático ou fixo, importar configurações do ALCOM/VCC e limpar cache.
+
+### 🥽 RV
+
+- Topo da página com o **status do dispositivo**: conectado ou não, como
+  está conectado (**Steam Link sem fio**, USB, WiVRn...), modelo, IP na
+  rede e imagem do óculos por família.
+- **Último dispositivo conectado gravado**, exibido mesmo desconectado,
+  com quando foi visto pela última vez.
+- Ações rápidas: abrir SteamVR, abrir VRChat em RV ou no desktop.
+- **Runtimes OpenXR**: ver o ativo e trocar, com confirmação e backup da
+  configuração anterior.
+- Status de **Monado** e **WiVRn** quando presentes, e informações do
+  sistema. Atualiza sozinha a cada 30 segundos com a janela visível.
+
+### ✨ E mais
+
+- **Busca global** com `Ctrl+K`: pessoas, avatares, mundos, projetos e
+  páginas.
+- **15 idiomas**, todos os que o VRChat tem na Steam: English, Français,
+  Italiano, Deutsch, Español, 日本語, Polski, Português (Brasil),
+  Русский, 简体中文, 繁體中文, Українська, Bahasa Indonesia, 한국어 e
+  ไทย. Padrão seguindo o sistema, com datas e números localizados.
+- **Tema claro, escuro ou do sistema**, cor de destaque e barra lateral
+  recolhível e responsiva.
+- Atalhos: `Ctrl+K` busca global, `Ctrl+R` atualizar, `Alt+←` voltar.
+- Skeletons, toasts e estados vazios honestos: quando a API não entrega
+  algo, o app avisa em vez de fingir.
+
+## Instalação
+
+### Baixar pronto
+
+Veja a página de **Releases** deste repositório para instaladores de
+Linux (AppImage/.deb) e Windows (.msi/.exe), quando publicados.
+
+### Compilar do código
+
+Pré-requisitos: [Node.js](https://nodejs.org) 20+, [Rust](https://rustup.rs)
+estável e as dependências de sistema do Tauri.
+
+**Linux (Arch/CachyOS):**
 
 ```bash
-sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg
+sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
+  appmenu-gtk-module libappindicator-gtk3 librsvg
 ```
 
-Você também precisa de **Node.js** e **Rust** (`rustup`). Depois:
+**Linux (Debian/Ubuntu):**
 
 ```bash
+sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+  librsvg2-dev patchelf libxdo-dev libssl-dev libgtk-3-dev file
+```
+
+**Windows:** Microsoft C++ Build Tools (workload "Desenvolvimento para
+desktop com C++") e WebView2, que já vem no Windows 10/11 atualizados.
+
+Depois:
+
+```bash
+git clone https://github.com/AkinatonOsti/VRC-Super.git
+cd VRC-Super
 npm install
+
+# Rodar em desenvolvimento
 npm run tauri dev
-```
 
-### Windows
-
-Precisa de Node.js, Rust (MSVC) e do **Microsoft C++ Build Tools** com a
-carga "Desenvolvimento para desktop com C++" (o linker `link.exe`).
-O WebView2 já vem no Windows 10/11 atualizado.
-
-```powershell
-npm install
-npm run tauri dev
-```
-
-> Rodar só `npm run dev` abre a interface no navegador, sem o backend:
-> ela só mostra um aviso para abrir o aplicativo desktop. Não há modo
-> de demonstração nem dados fictícios.
-
-## Gerar o instalador
-
-```bash
+# Gerar o executável/instaladores
 npm run tauri build
 ```
 
-Os instaladores saem em `src-tauri/target/release/bundle/`:
-`.AppImage` e `.deb` no Linux, `.msi` e `.exe` (NSIS) no Windows.
+Os instaladores saem em `src-tauri/target/release/bundle/`
+(`appimage/`, `deb/`, `msi/`, `nsis/`, conforme o sistema) e o binário
+puro em `src-tauri/target/release/`.
 
-Os ícones em `src-tauri/icons/` são o ícone original do VRC Super
-(headset VR branco com acento “+” sobre gradiente violeta→azul).
-Para gerar todos os tamanhos a partir de uma imagem sua:
+> Conta só de plataforma (Google, Steam, Meta...) não tem usuário e
+> senha para a API. Para usar o VRC Super, transforme-a em conta completa
+> do VRChat em **Configurações → Upgrade Account** dentro do jogo; você
+> continua entrando pela plataforma normalmente.
 
-```bash
-npm run tauri icon caminho/para/icone.png
-```
+## Arquitetura
 
-## GitHub Actions e Releases
+- **Tauri v2** — janela desktop leve, sem Electron.
+- **Backend em Rust** (`src-tauri/src/`): cliente da API do VRChat,
+  gerenciador VPM/ALCOM, sondas de RV (Steam Link, OpenXR, Monado/WiVRn),
+  notícias, sessão e configurações locais.
+- **Frontend em React + TypeScript** (`src/`): páginas por área,
+  componentes compartilhados e i18n em `src/i18n/` (890 textos × 15
+  idiomas, verificados chave a chave).
+- **GitHub Actions** (`.github/workflows/build.yml`): build Linux e
+  Windows a cada push; tags `v*` publicam os instaladores em Releases.
 
-O workflow em `.github/workflows/build.yml` compila para Linux e
-Windows a cada push na `main`. Os instaladores são enviados como
-artefatos com retenção de 7 dias (artefatos consomem a cota de
-armazenamento do Actions — 0,5 GB no plano gratuito).
+## Privacidade e segurança
 
-Para publicar de verdade, crie uma tag de versão: os instaladores vão
-para a **Release** do GitHub, que **não** consome a cota de artefatos:
+- A senha é usada só no login e **nunca é salva**; a sessão (cookies)
+  fica apenas no seu computador, na pasta de configuração do app.
+- Notas privadas, mundos fixados, último dispositivo de RV e
+  configurações são locais. Nada é enviado para servidor do projeto —
+  o app fala direto com o VRChat, com os repositórios VPM que você
+  ativar e com as fontes de notícias.
+- A API usada é a **não-oficial** do VRChat (`api.vrchat.cloud`, a mesma
+  do site). Use com moderação: automação abusiva pode violar os termos
+  do VRChat.
+- Projeto **não-oficial, sem afiliação com o VRChat Inc.** VRChat e VRC+
+  são marcas dos seus respectivos donos.
 
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+## Limitações honestas
 
-## Enviar para o repositório existente
+- Categorias sazonais do Descobrir (ex.: "New Year's 2027") são
+  curadoria interna do site e não saem na API; as demais categorias
+  estão todas aqui.
+- Galeria de avatar, troca de imagem e bibliotecas de favoritos dependem
+  de partes não documentadas da API: se ela recusar, o app mostra o erro.
+- Modelo/IP do headset via Steam Link dependem do que o SteamVR registra
+  nos logs; não há API local pública do Steam Link.
+- O tema decorativo completo do perfil nem sempre vem na API; a cor é
+  extraída da foto como alternativa.
+- Traduções foram feitas com ajuda de máquina: correções de nativos são
+  muito bem-vindas (veja abaixo).
 
-Se você já tem o repositório `VRCHub` no GitHub e quer substituir o
-conteúdo por este projeto, dentro da pasta do projeto:
+## Contribuindo
 
-```bash
-git init -b main
-git add .
-git commit -m "VRC Super: painel VRChat com ALCOM integrado"
-git remote add origin https://github.com/AkinatonOsti/VRCHub.git
-git push -u origin main --force
-```
+Issues e pull requests são bem-vindos.
 
-O `--force` só é necessário se o repositório já tiver commits que você
-quer descartar. Se preferir manter o histórico, use `git pull` antes e
-resolva os conflitos.
+- **Traduções**: os textos ficam em `src/i18n/fragments/` por grupo e
+  idioma. Corrija o valor da chave no seu idioma e abra um PR — toda
+  chave existe nos 15 idiomas, então é só ajustar a frase.
+- **Código**: `npm install && npm run tauri dev` para desenvolver;
+  `npm run build` valida o frontend. Mantenha os textos novos no i18n
+  (nada de string solta na interface).
 
-## Sobre a API do VRChat
+## Créditos
 
-- É a API **não-oficial** do site. Use com moderação: a única atualização
-  automática é a tela inicial a cada 30s com a janela visível; o resto
-  só busca quando você abre/atualiza as páginas.
-- As requisições vão com User-Agent identificável
-  (`VRC-Super/0.1.0` + contato configurável em Configurações), como a
-  comunidade recomenda.
-- A sessão é guardada em cookies (`auth` e `twoFactorAuth`) num arquivo
-  JSON na pasta de configuração do app
-  (`~/.config/vrchub/session.json` no Linux). Apagar esse arquivo ou
-  clicar em **Sair** encerra a sessão local.
-- Baixar pacotes compilados de avatares/mundos (`.vrca`/`.vrcw`) não é
-  objetivo do app e pode violar os termos do VRChat — o VRC Super só
-  trabalha com metadados, como o site.
+**Criado por Akaos.**
 
-## Sobre a integração ALCOM
+- API do VRChat — VRChat/comunidade (vrchatapi)
+- Blog e status do VRChat — VRChat
+- SteamVR/Steam Link — Valve
+- OpenXR — Khronos Group
+- Monado — Monado contributors
+- WiVRn — WiVRn contributors
+- ALCOM — vrc-get/ALCOM contributors
+- lilToon — lilxyzw
+- VRCFury — VRCFury team
+- Modular Avatar — bd_
+- AAO — anatawa12
+- d4rkAvatarOptimizer — d4rkpl4y3r
+- GoGoLoco — Spokeek
+- Repositórios Official/Curated — VRChat
+- Tauri — Tauri Programme
+- React — Meta
+- Lucide — Lucide contributors
+- Vite — Vite contributors
+- TypeScript — Microsoft
+- Rust — Rust Foundation
+- reqwest — Sean McArthur
+- tokio — Tokio contributors
+- serde / serde_json — David Tolnay
+- zip — zip-rs contributors
 
-O gerenciador é interno: ele lê e escreve os mesmos arquivos que o
-ALCOM/VCC usam (`Packages/vpm-manifest.json` e `Packages/<pacote>/`),
-então um projeto aberto aqui continua funcionando lá e vice-versa.
-Instalar um pacote baixa o zip oficial do repositório VPM, extrai em
-`Packages/<nome>` (substituindo a versão anterior só depois do download
-dar certo) e atualiza `dependencies`/`locked` no manifest. Dependências
-declaradas em `vpmDependencies` são instaladas junto quando faltam ou
-estão desatualizadas.
+## Licença
 
-Limitações conhecidas:
-
-- Não instala o Unity — ele detecta os editores que você já tem e abre
-  os projetos neles. Projeto novo já instala os pacotes oficiais do template
-  (base + avatars/worlds) na criação; se falhar, o projeto fica criado
-  e dá para tentar de novo pelo diálogo ou pela aba de pacotes.
-- A resolução de dependências é simples (versão pedida ou mais recente),
-  sem o solver completo do VPM; conflitos complexos podem precisar de
-  ajuste manual.
-- Índices de repositório ficam em cache na pasta de cache do app
-  (`~/.cache/vrchub/`); use **Atualizar todos** na aba Repositórios
-  para forçar, ou limpe o cache nas Configurações do ALCOM.
+[MIT](LICENSE) © Akaos
