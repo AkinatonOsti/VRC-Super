@@ -27,14 +27,14 @@ Ou seja: o caminho existe, mas a submissão é pessoal e a divulgação
 
 | Arquivo | Para quê |
 |---|---|
-| `io.github.AkinatonOsti.VRCSuper.yml` | Manifesto Flatpak (referência) |
-| `io.github.AkinatonOsti.VRCSuper.desktop` | Entrada de menu |
-| `io.github.AkinatonOsti.VRCSuper.metainfo.xml` | Metadados AppStream da loja |
-| `io.github.AkinatonOsti.VRCSuper.png` | Ícone 512×512 |
+| `io.github.AkinatonOsti.VRC-Super.yml` | Manifesto Flatpak (referência) |
+| `io.github.AkinatonOsti.VRC-Super.desktop` | Entrada de menu |
+| `io.github.AkinatonOsti.VRC-Super.metainfo.xml` | Metadados AppStream da loja |
+| `io.github.AkinatonOsti.VRC-Super.png` | Ícone 512×512 |
 | `scripts/gerar-fontes-offline.sh` | Gera as fontes offline (Cargo + npm) |
 | `screenshots/README.md` | Quais capturas tirar e onde salvar |
 
-O App ID do Flathub é `io.github.AkinatonOsti.VRCSuper`. O
+O App ID do Flathub é `io.github.AkinatonOsti.VRC-Super`. O
 identificador interno do app continua `com.akinaton.vrchub` de
 propósito, para não perder login/configurações de quem já usa; se um
 revisor perguntar, explique isso. A janela pode precisar de
@@ -42,7 +42,7 @@ revisor perguntar, explique isso. A janela pode precisar de
 
 ## Pré-requisitos (bloqueios atuais)
 
-1. **Tag e release no GitHub**: publique a tag `v1.0.0` no
+1. **Tag e release no GitHub**: publique a tag `v1.1.0` no
    repositório VRC-Super e coloque o commit real dela no manifesto
    (hoje está um placeholder de zeros).
 2. **`src-tauri/Cargo.lock` commitado**: sem ele não dá para gerar
@@ -65,8 +65,8 @@ flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/fl
 flatpak install -y --user flathub org.flatpak.Builder
 
 cd packaging/flathub
-flatpak run --command=flathub-build org.flatpak.Builder --install io.github.AkinatonOsti.VRCSuper.yml
-flatpak run io.github.AkinatonOsti.VRCSuper
+flatpak run --command=flathub-build org.flatpak.Builder --install io.github.AkinatonOsti.VRC-Super.yml
+flatpak run io.github.AkinatonOsti.VRC-Super
 ```
 
 Teste de verdade: login com 2FA, amigos, Descobrir mundos, ALCOM
@@ -84,10 +84,27 @@ Teste de verdade: login com 2FA, amigos, Descobrir mundos, ALCOM
 - Processos do host (vrserver etc.) não são visíveis de dentro do
   sandbox; a detecção de RV passa a depender dos logs acessíveis.
 
+
+## Limitações dentro do sandbox (v1.1.0)
+
+- **Atualizador interno**: no Flatpak ele não deve instalar nada; quem
+  atualiza é o Flathub (GNOME Software/Discover/`flatpak update`).
+  A verificação a cada 12 horas pode até avisar, mas a instalação
+  assinada via GitHub Releases só vale para AppImage/Windows. Ideal:
+  detectar `FLATPAK_ID` e esconder/desabilitar o botão de atualizar,
+  mostrando "atualizações pelo Flathub".
+- **Iniciar junto com o sistema**: o plugin de autostart grava em
+  `~/.config/autostart`, que o sandbox não alcança sem permissão
+  extra (e o Flathub prefere o portal Background). Sem isso, a opção
+  pode não funcionar na versão Flatpak; documente ou desabilite com
+  `FLATPAK_ID` presente.
+- **Manter login salvo**: funciona, a sessão fica na pasta de dados
+  do próprio Flatpak (`~/.var/app/io.github.AkinatonOsti.VRC-Super/`).
+
 ## Lint (obrigatório antes do PR)
 
 ```bash
-flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.AkinatonOsti.VRCSuper.yml
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.AkinatonOsti.VRC-Super.yml
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
 ```
 
@@ -105,7 +122,6 @@ explique cada uma no PR.
   para detectar headset e sessão Steam Link.
 - `xdg-config/openxr:ro`, `xdg-config/openvr:ro`: runtime ativo e
   caminhos do OpenVR.
-- `talk-name=org.freedesktop.portal.Desktop`: abrir links/pastas.
 
 Nada de `--filesystem=home` nem `--filesystem=host`: acesso amplo é
 motivo comum de recusa. Se precisar de outra pasta, peça caminho
@@ -125,7 +141,7 @@ específico e justifique.
    você), `cargo-sources.json`, `node-sources.json`, o `.desktop`, o
    `.metainfo.xml` e o ícone. Não vai subpasta por app na submissão.
 4. Commit, push e abra o PR **contra o branch `new-pr`** (nunca
-   `master`), título no formato `Add io.github.AkinatonOsti.VRCSuper`,
+   `master`), título no formato `Add io.github.AkinatonOsti.VRC-Super`,
    preenchendo o template inteiro, com suas palavras.
 5. No corpo do PR, inclua: o que o app faz, justificativa das
    permissões, que usa a API não-oficial do VRChat sem afiliação com
@@ -146,7 +162,7 @@ específico e justifique.
 
 ## Depois do aceite: manutenção
 
-- Os revisores criam `flathub/io.github.AkinatonOsti.VRCSuper` e te
+- Os revisores criam `flathub/io.github.AkinatonOsti.VRC-Super` e te
   convidam como colaborador (aceite em até uma semana, com 2FA).
 - Atualizações são PRs nesse repositório do app, não no
   `flathub/flathub`: bump de tag/commit no manifesto, regenerar

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.AkinatonOsti.VRCSuper</id>
+  <id>io.github.AkinatonOsti.VRC-Super</id>
   <name>VRC Super</name>
   <summary>VRChat dashboard with integrated ALCOM project manager</summary>
   <summary xml:lang="pt-BR">Painel do VRChat com gerenciador de projetos ALCOM integrado</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
-  <developer id="io.github.AkinatonOsti">
+  <developer id="io.github.akinatonosti">
     <name>Akaos</name>
   </developer>
   <url type="homepage">https://github.com/AkinatonOsti/VRC-Super</url>
@@ -22,8 +22,10 @@
     </p>
     <p>
       A dedicated VR page shows the connected headset, including wireless
-      Steam Link sessions, remembers the last device and lets you switch the
-      active OpenXR runtime. The interface is localized in the same 15
+      Steam Link sessions, remembers the last device, lets you switch the
+      active OpenXR runtime and recommends companion VR apps such as
+      Standable and OVR Advanced Settings, with the platforms each one
+      supports. The interface is localized in the same 15
       languages as VRChat on Steam.
     </p>
     <p xml:lang="pt-BR">
@@ -35,8 +37,9 @@
     </p>
     <p xml:lang="pt-BR">
       A página de RV mostra o headset conectado, inclusive sessões sem fio
-      do Steam Link, lembra o último dispositivo e permite trocar o runtime
-      OpenXR ativo. A interface é localizada nas mesmas 15 línguas do VRChat
+      do Steam Link, lembra o último dispositivo, permite trocar o runtime
+      OpenXR ativo e recomenda aplicativos companheiros de RV como
+      Standable e OVR Advanced Settings, com as plataformas de cada um. A interface é localizada nas mesmas 15 línguas do VRChat
       na Steam.
     </p>
     <p>
@@ -44,7 +47,7 @@
       VRChat API, the same one used by the website.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.AkinatonOsti.VRCSuper.desktop</launchable>
+  <launchable type="desktop-id">io.github.AkinatonOsti.VRC-Super.desktop</launchable>
   <categories>
     <category>Game</category>
     <category>Network</category>
@@ -59,29 +62,31 @@
     <keyword>world</keyword>
   </keywords>
   <screenshots>
-    <!-- TODO: substituir pelas capturas reais commitadas em screenshots/
-         no repositório (ver screenshots/README.md). URLs raw do GitHub. -->
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/01-inicio.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/inicio.png</image>
       <caption>Home with online friends, avatars and worlds</caption>
+      <caption xml:lang="pt-BR">Tela inicial com amigos online, avatares e mundos</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/02-descobrir-mundos.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/avatares.png</image>
+      <caption>Avatars: yours, favorites and public search</caption>
+      <caption xml:lang="pt-BR">Avatares: seus, favoritos e busca pública</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/mundos.png</image>
       <caption>Discover worlds by category</caption>
+      <caption xml:lang="pt-BR">Descobrir mundos por categoria</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/03-alcom.png</image>
-      <caption>Integrated ALCOM project manager</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/04-rv.png</image>
-      <caption>VR headset status and OpenXR runtime</caption>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/rv.png</image>
+      <caption>VR headset status, OpenXR runtime and recommended apps</caption>
+      <caption xml:lang="pt-BR">Status do headset de RV, runtime OpenXR e aplicativos recomendados</caption>
     </screenshot>
   </screenshots>
   <releases>
-    <release version="1.0.0" date="2026-12-31">
+    <release version="1.1.0" date="2026-12-31">
       <description>
-        <p>First public release.</p>
+        <p>Recommended VR apps, platform badges, autostart and keep-login options. On Flathub, updates arrive through Flathub itself.</p>
       </description>
     </release>
   </releases>

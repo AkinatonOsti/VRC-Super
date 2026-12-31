@@ -7,12 +7,12 @@ sensíveis visíveis (evite mostrar e-mail, notificações privadas etc.).
 
 Salve com estes nomes exatos, nesta pasta, e commite no repositório:
 
-1. `01-inicio.png` — tela inicial com amigos online, avatares e mundos
-2. `02-descobrir-mundos.png` — Descobrir mundos com as categorias
-3. `03-alcom.png` — lista de projetos do ALCOM integrado
-4. `04-rv.png` — página de RV com o status do headset
+1. `inicio.png` — tela inicial com amigos online, avatares e mundos
+2. `avatares.png` — página de avatares
+3. `mundos.png` — Descobrir mundos com as categorias
+4. `rv.png` — página de RV com o status do headset
 
-As URLs no `io.github.AkinatonOsti.VRCSuper.metainfo.xml` já apontam
+As URLs no `io.github.AkinatonOsti.VRC-Super.metainfo.xml` já apontam
 para `raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/...`.
 Se mudar os nomes, atualize o metainfo junto. As imagens precisam
 estar no branch `main` antes de abrir o PR, senão o linter reclama

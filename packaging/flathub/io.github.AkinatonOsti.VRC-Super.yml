@@ -8,14 +8,17 @@
 # O material gerado com IA no app em si precisa ser divulgado no PR.
 #
 # Antes de submeter:
-#   1. Publique a tag v1.0.0 no GitHub e troque o commit abaixo pelo
+#   1. Publique a tag v1.1.0 no GitHub e troque o commit abaixo pelo
 #      hash real da tag (o Flathub exige commit fixado junto da tag).
 #   2. Gere cargo-sources.json e node-sources.json com
 #      scripts/gerar-fontes-offline.sh e coloque os dois ao lado deste
 #      manifesto (na raiz do PR do Flathub).
 #   3. Garanta que src-tauri/Cargo.lock está commitado no repositório
 #      (o gerador de fontes do Cargo depende dele).
-id: io.github.AkinatonOsti.VRCSuper
+# Runtime GNOME (não freedesktop puro): o Tauri precisa do WebKitGTK
+# 4.1 + GTK3, que vêm no org.gnome.Platform; as extensões de SDK
+# rust-stable/node são as do freedesktop.
+id: io.github.AkinatonOsti.VRC-Super
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
@@ -42,8 +45,6 @@ finish-args:
   # Runtime OpenXR ativo e caminhos do OpenVR
   - --filesystem=xdg-config/openxr:ro
   - --filesystem=xdg-config/openvr:ro
-  # Abrir links e pastas no aplicativo padrão do sistema
-  - --talk-name=org.freedesktop.portal.Desktop
 build-options:
   append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node24/bin
   env:
@@ -58,9 +59,9 @@ modules:
     sources:
       - type: git
         url: https://github.com/AkinatonOsti/VRC-Super.git
-        tag: v1.0.0
-        # TODO: substituir pelo commit real da tag v1.0.0
-        commit: 0000000000000000000000000000000000000000
+        tag: v1.1.0
+        # TODO: substituir pelo commit real da tag v1.1.0
+        commit: 3ac1f43d49852fc5c9fa8690ac54639c94abd31d
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -68,11 +69,11 @@ modules:
       - cargo-sources.json
       - node-sources.json
       - type: file
-        path: io.github.AkinatonOsti.VRCSuper.desktop
+        path: io.github.AkinatonOsti.VRC-Super.desktop
       - type: file
-        path: io.github.AkinatonOsti.VRCSuper.metainfo.xml
+        path: io.github.AkinatonOsti.VRC-Super.metainfo.xml
       - type: file
-        path: io.github.AkinatonOsti.VRCSuper.png
+        path: io.github.AkinatonOsti.VRC-Super.png
     build-commands:
       # Cargo offline a partir das fontes vendorizadas
       - mkdir -p src-tauri/.cargo
@@ -89,6 +90,6 @@ modules:
       # Binário Tauri sem bundler (o Flatpak é o pacote)
       - cargo build --release --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
       - install -Dm755 src-tauri/target/release/vrchub /app/bin/vrc-super
-      - install -Dm644 io.github.AkinatonOsti.VRCSuper.desktop /app/share/applications/io.github.AkinatonOsti.VRCSuper.desktop
-      - install -Dm644 io.github.AkinatonOsti.VRCSuper.metainfo.xml /app/share/metainfo/io.github.AkinatonOsti.VRCSuper.metainfo.xml
-      - install -Dm644 io.github.AkinatonOsti.VRCSuper.png /app/share/icons/hicolor/512x512/apps/io.github.AkinatonOsti.VRCSuper.png
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.desktop /app/share/applications/io.github.AkinatonOsti.VRC-Super.desktop
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.metainfo.xml /app/share/metainfo/io.github.AkinatonOsti.VRC-Super.metainfo.xml
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.png /app/share/icons/hicolor/512x512/apps/io.github.AkinatonOsti.VRC-Super.png
