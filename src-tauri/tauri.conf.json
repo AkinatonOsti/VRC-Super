@@ -47,7 +47,7 @@
   "version": "1.1.0",
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_PUBLIC_KEY",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY3NUFCNzJDNzEyNzBDQUUKUldTdURDZHhMTGRhOTc0ZVl4Y2taSkN6aTlMckxLRnJvNEdvK1hOWVpVTmRhbUFabEovQkg1SFgK",
       "endpoints": [
         "https://github.com/AkinatonOsti/VRC-Super/releases/latest/download/latest.json"
       ],
