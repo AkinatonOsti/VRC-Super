@@ -64,6 +64,7 @@ import {
 import appIcon from "./assets/app-icon.png";
 import { resolveLanguage, setLocale, t, type LanguageCode } from "./i18n";
 import Dashboard from "./pages/Dashboard";
+import { UpdateModal, checkForUpdate, UPDATE_CHECK_INTERVAL_MS, type Update } from "./updater";
 import ProfilePage from "./pages/ProfilePage";
 import FriendsPage from "./pages/FriendsPage";
 import AvatarsPage from "./pages/AvatarsPage";
@@ -100,6 +101,8 @@ const DEFAULT_SETTINGS = {
   dashboardBlocks: [],
   lastVrDevice: null,
   language: "system",
+  autoUpdateCheck: true,
+  keepLoginSaved: true,
 } as Settings;
 
 function normalizeSettings(s: Partial<Settings> | null | undefined): Settings {
@@ -140,6 +143,7 @@ export default function App() {
   const [statusDescDraft, setStatusDescDraft] = useState("");
   const [statusBusy, setStatusBusy] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmOptions | null>(null);
+  const [pendingUpdate, setPendingUpdate] = useState<Update | null>(null);
   const [promptState, setPromptState] = useState<PromptOptions | null>(null);
   const routeRef = useRef<Route>(route);
   const lastOpenProject = useRef<{ path: string; at: number } | null>(null);
@@ -152,6 +156,30 @@ export default function App() {
     setToasts((prev) => [...prev.slice(-4), { id, kind, text }]);
     setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 5200);
   }, []);
+
+  // Atualizações (GitHub Releases): verifica ao abrir e a cada 12 h,
+  // se a opção estiver ligada. Erros aqui são silenciosos (dev mode,
+  // sem release ainda, sem rede) — a verificação manual nas
+  // Configurações mostra o erro de verdade.
+  const autoUpdateCheck = settings?.autoUpdateCheck;
+  useEffect(() => {
+    if (!autoUpdateCheck) return;
+    let cancelled = false;
+    const run = async () => {
+      try {
+        const update = await checkForUpdate();
+        if (!cancelled && update) setPendingUpdate(update);
+      } catch {
+        /* silencioso na verificação automática */
+      }
+    };
+    void run();
+    const id = setInterval(() => void run(), UPDATE_CHECK_INTERVAL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [autoUpdateCheck]);
 
   const confirm = useCallback((opts: ConfirmOptions) => {
     return new Promise<boolean>((resolve) => {
@@ -627,6 +655,9 @@ export default function App() {
             setHistory([]);
           }}
         />
+        {pendingUpdate && (
+          <UpdateModal update={pendingUpdate} onClose={() => setPendingUpdate(null)} toast={toast} />
+        )}
         <Toasts toasts={toasts} />
       </>
     );
@@ -945,6 +976,10 @@ export default function App() {
             setPromptState(null);
           }}
         />
+      )}
+
+      {pendingUpdate && (
+        <UpdateModal update={pendingUpdate} onClose={() => setPendingUpdate(null)} toast={toast} />
       )}
 
       <Toasts toasts={toasts} />

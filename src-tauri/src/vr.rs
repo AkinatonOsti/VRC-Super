@@ -97,6 +97,16 @@ pub struct SteamLinkInfo {
     pub sources: Vec<String>,
 }
 
+/// Aplicativo recomendado da aba RV e se ele está instalado na Steam.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecommendedApp {
+    /// "standable" | "ovr-advanced-settings"
+    pub id: String,
+    pub steam_app_id: u32,
+    pub installed: bool,
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VrStatus {
@@ -115,6 +125,7 @@ pub struct VrStatus {
     pub openxr: OpenXrInfo,
     pub monado: ServiceInfo,
     pub wivrn: ServiceInfo,
+    pub recommended_apps: Vec<RecommendedApp>,
     pub notes: Vec<String>,
 }
 
@@ -1416,6 +1427,36 @@ fn detect_steam_link(steam_vr_running: bool) -> SteamLinkInfo {
     info
 }
 
+/// Aplicativos recomendados instalados? Procura o
+/// `steamapps/appmanifest_<id>.acf` nas raízes da Steam e nas
+/// bibliotecas extras do `libraryfolders.vdf`. Tolerante: qualquer
+/// falha = não instalado.
+fn detect_recommended_apps() -> Vec<RecommendedApp> {
+    let roots = steam_roots();
+    let libraries = steam_library_paths(&roots);
+    let installed = |app_id: u32| {
+        roots
+            .iter()
+            .chain(libraries.iter())
+            .any(|base| {
+                base.join("steamapps")
+                    .join(format!("appmanifest_{app_id}.acf"))
+                    .is_file()
+            })
+    };
+    [
+        ("standable", 2370570),
+        ("ovr-advanced-settings", 1009850),
+    ]
+    .into_iter()
+    .map(|(id, steam_app_id)| RecommendedApp {
+        id: id.to_string(),
+        steam_app_id,
+        installed: installed(steam_app_id),
+    })
+    .collect()
+}
+
 // ---------------------------------------------------------------------------
 // Status completo
 // ---------------------------------------------------------------------------
@@ -1542,6 +1583,7 @@ pub fn status() -> VrStatus {
         openxr,
         monado,
         wivrn,
+        recommended_apps: detect_recommended_apps(),
         notes,
     }
 }
@@ -1560,6 +1602,10 @@ pub fn launch(app: &tauri::AppHandle, target: &str) -> Result<String, String> {
             "Abrindo o VRChat em modo desktop…",
         ),
         "steam" => ("steam://open/main", "Abrindo a Steam…"),
+        "standable" => ("steam://run/2370570", "Abrindo o Standable…"),
+        "ovr-advanced-settings" => {
+            ("steam://run/1009850", "Abrindo o OVR Advanced Settings…")
+        }
         _ => return Err(format!("Alvo desconhecido: {target}")),
     };
     app.opener()

@@ -13,6 +13,8 @@ import {
   Monitor,
   Moon,
   Palette,
+  Power,
+  RefreshCw,
   Save,
   Settings as SettingsIcon,
   Sun,
@@ -33,6 +35,9 @@ import {
   type ThemeMode,
 } from "../lib";
 import { AlcomSettingsTab } from "./AlcomPage";
+import { enable as autostartEnable, disable as autostartDisable, isEnabled as autostartIsEnabled } from "@tauri-apps/plugin-autostart";
+import { UpdateModal, checkForUpdate, currentAppVersion, type Update } from "../updater";
+import { isTauri } from "../api";
 import { t, LANGUAGES } from "../i18n";
 
 export type SettingsTabId = "conta" | "aparencia" | "vrchat" | "alcom" | "sobre";
@@ -75,6 +80,11 @@ export default function SettingsPage(props: {
   // Ordem otimista dos blocos (DnD/setas) até o saveSettings confirmar.
   const [localBlocks, setLocalBlocks] = useState<DashboardBlock[] | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
+  const [autostart, setAutostart] = useState<boolean | null>(null);
+  const [autostartBusy, setAutostartBusy] = useState(false);
+  const [appVersion, setAppVersion] = useState("");
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [pendingUpdate, setPendingUpdate] = useState<Update | null>(null);
   const [dropTarget, setDropTarget] = useState<{ id: string; before: boolean } | null>(null);
   const dragIdRef = useRef<string | null>(null);
 
@@ -87,6 +97,13 @@ export default function SettingsPage(props: {
   useEffect(() => {
     setContact(settings?.contact || "");
   }, [settings?.contact]);
+
+  // Estado real do autostart (vem do sistema, não das configurações).
+  useEffect(() => {
+    if (!isTauri) return;
+    autostartIsEnabled().then(setAutostart).catch(() => setAutostart(null));
+    void currentAppVersion().then(setAppVersion);
+  }, []);
 
   if (!settings) {
     return (
@@ -167,6 +184,42 @@ export default function SettingsPage(props: {
     void saveDashboardBlocks(next);
   };
 
+  const saveFlag = async (patch: Partial<typeof settings>) => {
+    try {
+      await app.saveSettings(withTheme({ ...withSettingsDefaults(settings), ...patch }, app.themeMode));
+    } catch {
+      /* toast já mostrado pelo App */
+    }
+  };
+
+  const toggleAutostart = async (v: boolean) => {
+    setAutostartBusy(true);
+    try {
+      if (v) await autostartEnable();
+      else await autostartDisable();
+      setAutostart(await autostartIsEnabled());
+      app.toast("ok", t(v ? "system.settings.autostartOn" : "system.settings.autostartOff"));
+    } catch (err) {
+      app.toast("erro", t("system.settings.autostartError", { error: err instanceof Error ? err.message : String(err) }));
+      autostartIsEnabled().then(setAutostart).catch(() => setAutostart(null));
+    } finally {
+      setAutostartBusy(false);
+    }
+  };
+
+  const manualCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    try {
+      const update = await checkForUpdate();
+      if (update) setPendingUpdate(update);
+      else app.toast("ok", t("system.updates.upToDate", { version: appVersion }));
+    } catch (err) {
+      app.toast("erro", t("system.updates.checkError", { error: err instanceof Error ? err.message : String(err) }));
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
   return (
     <div className="page settings-page">
       <div className="page-head">
@@ -214,6 +267,29 @@ export default function SettingsPage(props: {
           <button className="btn danger" onClick={() => app.logout()}>
             <LogOut size={16} /> {t("system.settings.logout")}
           </button>
+        </div>
+        <div className="row" style={{ marginTop: 18 }}>
+          <div className="row-text">
+            <strong><Power size={15} /> {t("system.settings.autostart")}</strong>
+            <span className="muted small-text">{t("system.settings.autostartHint")}</span>
+          </div>
+          <Toggle
+            checked={!!autostart}
+            disabled={autostartBusy || autostart === null}
+            label={t("system.settings.autostart")}
+            onChange={(v) => void toggleAutostart(v)}
+          />
+        </div>
+        <div className="row">
+          <div className="row-text">
+            <strong>{t("system.settings.keepLoginSaved")}</strong>
+            <span className="muted small-text">{t("system.settings.keepLoginSavedHint")}</span>
+          </div>
+          <Toggle
+            checked={settings.keepLoginSaved ?? true}
+            label={t("system.settings.keepLoginSaved")}
+            onChange={(v) => void saveFlag({ keepLoginSaved: v })}
+          />
         </div>
       </section>
       )}
@@ -459,6 +535,29 @@ export default function SettingsPage(props: {
           <Info size={16} /> {t("system.settings.tabAbout")}
         </h3>
         <p className="about-created-by">{t("system.settings.createdBy", { name: "Akaos" })}</p>
+        <h3 style={{ marginTop: 22 }}>
+          <RefreshCw size={16} /> {t("system.updates.title")}
+        </h3>
+        <p className="muted" style={{ margin: 0 }}>
+          {t("system.updates.currentVersion", { version: appVersion || "—" })}
+        </p>
+        <div className="row" style={{ marginTop: 12 }}>
+          <div className="row-text">
+            <strong>{t("system.updates.autoCheck")}</strong>
+            <span className="muted small-text">{t("system.updates.autoCheckHint")}</span>
+          </div>
+          <Toggle
+            checked={settings.autoUpdateCheck ?? true}
+            label={t("system.updates.autoCheck")}
+            onChange={(v) => void saveFlag({ autoUpdateCheck: v })}
+          />
+        </div>
+        <div className="modal-actions wrap-actions">
+          <button className="btn" onClick={() => void manualCheckUpdate()} disabled={checkingUpdate}>
+            {checkingUpdate ? <Loader2 className="spin" size={16} /> : <RefreshCw size={16} />}{" "}
+            {t("system.updates.checkNow")}
+          </button>
+        </div>
         <ul className="about-credits">
           <li><strong>{t("system.settings.creditVrchatApi")}</strong> — VRChat/community (vrchatapi)</li>
           <li><strong>{t("system.settings.creditVrchatBlog")}</strong> — VRChat</li>
@@ -487,6 +586,9 @@ export default function SettingsPage(props: {
           <li><strong>zip</strong> — zip-rs contributors</li>
         </ul>
       </section>
+      )}
+      {pendingUpdate && (
+        <UpdateModal update={pendingUpdate} onClose={() => setPendingUpdate(null)} toast={app.toast} />
       )}
     </div>
   );

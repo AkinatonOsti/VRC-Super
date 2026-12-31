@@ -22,6 +22,16 @@ fn vrchat_handle(state: &AppState) -> VrchatClient {
 }
 
 fn persist_session(state: &AppState) {
+    // "Manter login salvo" desligado: sessão vive só na memória.
+    let keep = state
+        .settings
+        .lock()
+        .expect("mutex de configurações envenenado")
+        .keep_login_saved;
+    if !keep {
+        state.clear_session();
+        return;
+    }
     let session = state
         .vrchat
         .lock()
@@ -696,6 +706,10 @@ fn get_settings(state: State<'_, AppState>) -> Result<Value, String> {
 #[tauri::command]
 fn save_settings(state: State<'_, AppState>, settings: Settings) -> Result<Value, String> {
     state.save_settings_to_disk(&settings)?;
+    if !settings.keep_login_saved {
+        // Desligou "manter login salvo": apaga a sessão do disco já.
+        state.clear_session();
+    }
     let user_agent = settings.user_agent();
     *state
         .settings
@@ -1529,7 +1543,13 @@ pub fn run() {
         cache_dir: cache_dir.clone(),
     };
     let settings = bootstrap.load_settings();
-    let session = bootstrap.load_session();
+    // "Manter login salvo" desligado: não restaura (e apaga) a sessão.
+    let session = if settings.keep_login_saved {
+        bootstrap.load_session()
+    } else {
+        bootstrap.clear_session();
+        state::Session::default()
+    };
     let mut client = VrchatClient::new(settings.user_agent());
     client.restore_session(&session);
 
@@ -1542,6 +1562,12 @@ pub fn run() {
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            None,
+        ))
         .manage(app_state)
         .invoke_handler(tauri::generate_handler![
             login,

@@ -1,14 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
+  AppWindow,
   Check,
   Cpu,
+  Download,
+  ExternalLink,
   Glasses,
+  Heart,
   Loader2,
   Monitor,
+  PersonStanding,
   Play,
   Power,
   RefreshCw,
+  SlidersHorizontal,
+  Sparkles,
   Square,
+  Terminal,
   Usb,
   Wifi,
   Zap,
@@ -255,6 +264,15 @@ export default function RvPage() {
             </div>
           </section>
 
+          <RecommendedApps
+            status={status}
+            busy={busy}
+            onLaunch={launch}
+            onOpen={(url) => {
+              api.openUrl(url).catch((err) => app.toast("erro", errMsg(err)));
+            }}
+          />
+
           <div className="rv-columns">
             <section className="card rv-section">
               <h3 className="rv-section-head">
@@ -411,6 +429,167 @@ function methodLabel(source: string | null): string {
     default:
       return source || "RV";
   }
+}
+
+
+// ---------------------------------------------------------------------------
+// Aplicativos recomendados
+// ---------------------------------------------------------------------------
+
+const RECOMMENDED_APPS = [
+  {
+    id: "standable",
+    name: "Standable: Full Body Estimation",
+    icon: <PersonStanding size={20} />,
+    descKey: "system.rv.standableDesc",
+    whyKey: "system.rv.standableWhy",
+    noteKey: "system.rv.standableNote",
+    platforms: ["windows"] as readonly ("windows" | "linux")[],
+    steamUrl:
+      "https://store.steampowered.com/app/2370570/Standable_Full_Body_Estimation/",
+    githubUrl: null as string | null,
+  },
+  {
+    id: "ovr-advanced-settings",
+    name: "OVR Advanced Settings",
+    icon: <SlidersHorizontal size={20} />,
+    descKey: "system.rv.ovrDesc",
+    whyKey: "system.rv.ovrWhy",
+    noteKey: null as string | null,
+    platforms: ["windows", "linux"] as readonly ("windows" | "linux")[],
+    steamUrl:
+      "https://store.steampowered.com/app/1009850/OVR_Advanced_Settings/",
+    githubUrl:
+      "https://github.com/openvr-advanced-settings/openvr-advancedsettings",
+  },
+] as const;
+
+function RecommendedApps({
+  status,
+  busy,
+  onLaunch,
+  onOpen,
+}: {
+  status: VrStatus;
+  busy: string | null;
+  onLaunch: (target: VrLaunchTarget) => void;
+  onOpen: (url: string) => void;
+}) {
+  return (
+    <section className="card rv-section">
+      <h3 className="rv-section-head">
+        <Sparkles size={17} /> {t("system.rv.recommendedTitle")}
+      </h3>
+      <div className="rv-rec-grid">
+        {RECOMMENDED_APPS.map((app) => {
+          const installed =
+            status.recommendedApps?.find((item) => item.id === app.id)
+              ?.installed ?? false;
+          const launching = busy === `launch:${app.id}`;
+          return (
+            <article key={app.id} className="rv-rec-card">
+              <div className="rv-rec-head">
+                <span className="rv-rec-icon">{app.icon}</span>
+                <strong>{app.name}</strong>
+                {installed && (
+                  <span className="badge-soft mini ok rv-rec-installed">
+                    <Check size={11} /> {t("system.rv.installed")}
+                  </span>
+                )}
+              </div>
+              <div className="rv-rec-platforms">
+                <span className="muted small-text">
+                  {t("system.rv.availableOn")}
+                </span>
+                {app.platforms.map((platform) => {
+                  const unsupported = !app.platforms.includes(
+                    status.os as "windows" | "linux",
+                  );
+                  const onlyWindows =
+                    app.platforms.length === 1 && platform === "windows";
+                  return (
+                    <span
+                      key={platform}
+                      className={`badge-soft mini${unsupported ? " warn-badge" : ""}`}
+                      title={
+                        unsupported && status.os === "linux"
+                          ? t("system.rv.notOnLinux")
+                          : undefined
+                      }
+                    >
+                      {platform === "windows" ? (
+                        <AppWindow size={11} />
+                      ) : (
+                        <Terminal size={11} />
+                      )}{" "}
+                      {onlyWindows
+                        ? t("system.rv.windowsOnly")
+                        : platform === "windows"
+                          ? "Windows"
+                          : "Linux"}
+                      {unsupported && <AlertTriangle size={11} />}
+                    </span>
+                  );
+                })}
+                {!app.platforms.includes(
+                  status.os as "windows" | "linux",
+                ) &&
+                  status.os === "linux" && (
+                    <span className="muted small-text">
+                      {t("system.rv.notOnLinux")}
+                    </span>
+                  )}
+              </div>
+              <p>{t(app.descKey)}</p>
+              <p className="muted">{t(app.whyKey)}</p>
+              {app.noteKey && (
+                <p className="muted small-text">{t(app.noteKey)}</p>
+              )}
+              <div className="rv-actions wrap-actions rv-rec-actions">
+                {installed && (
+                  <button
+                    className="btn small primary"
+                    disabled={launching}
+                    onClick={() => onLaunch(app.id)}
+                  >
+                    {launching ? (
+                      <Loader2 className="spin" size={14} />
+                    ) : (
+                      <Play size={14} />
+                    )}{" "}
+                    {t("system.rv.openApp")}
+                  </button>
+                )}
+                {app.githubUrl ? (
+                  <>
+                    <button
+                      className="btn small"
+                      onClick={() => onOpen(app.steamUrl)}
+                    >
+                      <Heart size={14} /> {t("system.rv.supportOnSteam")}
+                    </button>
+                    <button
+                      className="btn small"
+                      onClick={() => onOpen(app.githubUrl!)}
+                    >
+                      <Download size={14} /> {t("system.rv.freeOnGithub")}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    className="btn small"
+                    onClick={() => onOpen(app.steamUrl)}
+                  >
+                    <ExternalLink size={14} /> {t("system.rv.viewOnSteam")}
+                  </button>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 function DeviceHero({
@@ -761,6 +940,25 @@ const RV_STYLES = `
 .rv-row-line strong { overflow-wrap: anywhere; text-align: right; }
 .rv-runtime-name { text-align: left !important; }
 .rv-service-actions { display: inline-flex; align-items: center; gap: 8px; }
+.rv-rec-grid {
+  display: grid; gap: 12px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
+.rv-rec-card {
+  display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.rv-rec-card p { margin: 0; }
+.rv-rec-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.rv-rec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 10px; flex: none;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.rv-rec-installed { margin-left: auto; }
+.rv-rec-platforms { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rv-rec-actions { margin-top: auto; padding-top: 4px; }
 @media (max-width: 640px) {
   .rv-hero { flex-direction: column; align-items: stretch; }
   .rv-device-art { width: 100%; }

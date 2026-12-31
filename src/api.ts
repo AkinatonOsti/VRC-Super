@@ -88,6 +88,10 @@ export interface Settings {
   dashboardBlocks: DashboardBlock[];
   /** Último dispositivo de RV conectado (aba RV). */
   lastVrDevice: LastVrDevice | null;
+  /** Verificar atualizações ao abrir e a cada 12 h (padrão: sim). */
+  autoUpdateCheck: boolean;
+  /** Manter o login salvo neste computador (padrão: sim). */
+  keepLoginSaved: boolean;
 }
 
 /** Último headset de RV visto conectado. */

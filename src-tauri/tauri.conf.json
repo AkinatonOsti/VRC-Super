@@ -39,9 +39,21 @@
       "deb",
       "msi",
       "nsis"
-    ]
+    ],
+    "createUpdaterArtifacts": true
   },
   "identifier": "com.akinaton.vrchub",
   "productName": "VRC Super",
-  "version": "1.0.0"
+  "version": "1.1.0",
+  "plugins": {
+    "updater": {
+      "pubkey": "REPLACE_WITH_PUBLIC_KEY",
+      "endpoints": [
+        "https://github.com/AkinatonOsti/VRC-Super/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
 }

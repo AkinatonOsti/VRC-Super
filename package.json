@@ -1,7 +1,10 @@
 {
   "dependencies": {
     "@tauri-apps/api": "^2.1.1",
+    "@tauri-apps/plugin-autostart": "^2.7.0",
     "@tauri-apps/plugin-opener": "^2.2.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -23,7 +26,7 @@
     "tauri": "tauri"
   },
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "VRC Super — painel desktop do VRChat com gerenciador de projetos Unity/VPM (estilo ALCOM) integrado",
   "author": "Akaos",
   "license": "MIT",

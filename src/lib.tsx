@@ -184,6 +184,8 @@ export function withSettingsDefaults(s: Settings): Settings {
     dashboardBlocks: normalizeDashboardBlocks(anyS.dashboardBlocks),
     lastVrDevice: lastVrDeviceOf(s),
     language: typeof anyS.language === "string" && anyS.language ? anyS.language : "system",
+    autoUpdateCheck: anyS.autoUpdateCheck ?? true,
+    keepLoginSaved: anyS.keepLoginSaved ?? true,
   } as Settings;
 }
 export function withTheme(s: Settings, theme: ThemeMode): Settings {

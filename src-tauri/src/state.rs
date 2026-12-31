@@ -152,6 +152,14 @@ pub struct Settings {
     /// Idioma da interface: "system" ou código (en, pt-BR, ja, …).
     #[serde(default = "default_language")]
     pub language: String,
+    /// Verificar atualizações automaticamente (abrir + a cada 12 h).
+    #[serde(default = "default_true")]
+    pub auto_update_check: bool,
+    /// Manter o login salvo neste computador entre aberturas.
+    /// `false` = cookies de sessão nunca vão para o disco e o
+    /// arquivo de sessão é apagado ao abrir/salvar a opção.
+    #[serde(default = "default_true")]
+    pub keep_login_saved: bool,
 }
 
 /// Último headset de RV visto conectado.
@@ -201,6 +209,8 @@ impl Default for Settings {
             dashboard_blocks: default_dashboard_blocks(),
             last_vr_device: None,
             language: default_language(),
+            auto_update_check: true,
+            keep_login_saved: true,
         }
     }
 }

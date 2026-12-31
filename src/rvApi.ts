@@ -73,6 +73,13 @@ export interface VrSteamLink {
   sources: string[];
 }
 
+export interface VrRecommendedApp {
+  /** "standable" | "ovr-advanced-settings" */
+  id: string;
+  steamAppId: number;
+  installed: boolean;
+}
+
 export interface VrStatus {
   /** "linux" | "windows" | "macos" | … */
   os: string;
@@ -92,10 +99,17 @@ export interface VrStatus {
   };
   monado: VrService;
   wivrn: VrService;
+  recommendedApps: VrRecommendedApp[];
   notes: string[];
 }
 
-export type VrLaunchTarget = "steamvr" | "vrchat-vr" | "vrchat-desktop" | "steam";
+export type VrLaunchTarget =
+  | "steamvr"
+  | "vrchat-vr"
+  | "vrchat-desktop"
+  | "steam"
+  | "standable"
+  | "ovr-advanced-settings";
 export type VrServiceName = "monado" | "wivrn";
 
 interface VrActionResult {

@@ -55,6 +55,10 @@ Pensado primeiro para **Linux** (desenvolvido no CachyOS) e também para
 - Verificação em duas etapas: código de aplicativo autenticador (TOTP),
   código por e-mail ou código de recuperação.
 - Sessão salva **só neste computador**; a senha nunca é guardada.
+  Dá para desligar em **Configurações → Conta → Manter login salvo
+  neste computador** (aí o login é pedido a cada abertura).
+- **Iniciar junto com o sistema** (Linux e Windows), ligável em
+  **Configurações → Conta**.
 - **Notificações** no sino da barra lateral: pedidos de amizade e
   convites, com aceitar ou ocultar.
 
@@ -171,6 +175,14 @@ Gerenciador de projetos Unity/VPM completo, sem precisar do ALCOM externo:
   configuração anterior.
 - Status de **Monado** e **WiVRn** quando presentes, e informações do
   sistema. Atualiza sozinha a cada 30 segundos com a janela visível.
+- **Aplicativos recomendados**: **Standable: Full Body Estimation**
+  (estima o corpo inteiro a partir do headset e dos controles, sem
+  trackers — full-body tracking barato pro VRChat, com link pra Steam)
+  e **OVR Advanced Settings** (overlay do SteamVR com space drag, girar
+  o playspace, corrigir o chão, push-to-talk/mute, brilho e bindings;
+  link pra apoiar na Steam e link grátis no GitHub). Se o aplicativo
+  já estiver instalado na Steam, o card mostra o selo **Instalado** e
+  um botão para abrir.
 
 ### ✨ E mais
 
@@ -183,6 +195,12 @@ Gerenciador de projetos Unity/VPM completo, sem precisar do ALCOM externo:
 - **Tema claro, escuro ou do sistema**, cor de destaque e barra lateral
   recolhível e responsiva.
 - Atalhos: `Ctrl+K` busca global, `Ctrl+R` atualizar, `Alt+←` voltar.
+- **Atualizações pelo GitHub**: o app verifica ao abrir e a cada
+  12 horas se saiu versão nova nas Releases deste repositório, avisa
+  com as notas da versão e atualiza sozinho (baixar, instalar e
+  reiniciar). Verificação manual e liga/desliga em
+  **Configurações → Sobre → Atualizações**. Como publicar uma versão:
+  [docs/ATUALIZADOR.md](docs/ATUALIZADOR.md).
 - Skeletons, toasts e estados vazios honestos: quando a API não entrega
   algo, o app avisa em vez de fingir.
 
@@ -299,6 +317,8 @@ Issues e pull requests são bem-vindos.
 - OpenXR — Khronos Group
 - Monado — Monado contributors
 - WiVRn — WiVRn contributors
+- Standable: Full Body Estimation — Standable
+- OVR Advanced Settings — OpenVR Advanced Settings contributors
 - ALCOM — vrc-get/ALCOM contributors
 - lilToon — lilxyzw
 - VRCFury — VRCFury team
