@@ -63,22 +63,22 @@
   </keywords>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/inicio.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Homescreen.png</image>
       <caption>Home with online friends, avatars and worlds</caption>
       <caption xml:lang="pt-BR">Tela inicial com amigos online, avatares e mundos</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/avatares.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Avatar.png</image>
       <caption>Avatars: yours, favorites and public search</caption>
       <caption xml:lang="pt-BR">Avatares: seus, favoritos e busca pública</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/mundos.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Profile.png</image>
       <caption>Discover worlds by category</caption>
       <caption xml:lang="pt-BR">Descobrir mundos por categoria</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/rv.png</image>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Alcom.png</image>
       <caption>VR headset status, OpenXR runtime and recommended apps</caption>
       <caption xml:lang="pt-BR">Status do headset de RV, runtime OpenXR e aplicativos recomendados</caption>
     </screenshot>
