@@ -1535,6 +1535,20 @@ fn alcom_open_external(app: tauri::AppHandle) -> Result<Value, String> {
 pub fn run() {
     let (config_dir, cache_dir) = state::app_dirs();
 
+    // AppImage: o atualizador baixa a nova versão para o diretório
+    // temporário e a move para o lugar do AppImage atual. Se /tmp estiver
+    // em outro ponto de montagem (tmpfs, comum no Linux), esse move falha
+    // com "temp directory is not on the same mount point as the app".
+    // Apontar TMPDIR para uma pasta ao lado do AppImage evita o problema.
+    if let Ok(appimage) = std::env::var("APPIMAGE") {
+        if let Some(parent) = std::path::Path::new(&appimage).parent() {
+            let tmp = parent.join(".vrc-super-tmp");
+            if std::fs::create_dir_all(&tmp).is_ok() {
+                std::env::set_var("TMPDIR", &tmp);
+            }
+        }
+    }
+
     // Estado inicial: configurações + sessão restaurada.
     let bootstrap = AppState {
         vrchat: std::sync::Mutex::new(VrchatClient::new("VRC-Super/0.1.0".to_string())),
