@@ -1003,6 +1003,14 @@ pub fn open_in_unity(
     std::process::Command::new(&unity)
         .arg("-projectPath")
         .arg(&project)
+        // Rodando como AppImage, o ambiente traz LD_LIBRARY_PATH apontando
+        // para as bibliotecas do mount temporário. Se o Unity herdar isso,
+        // ferramentas que ele chama (git, p/ pacotes UPM via git) carregam
+        // bibliotecas incompatíveis e quebram. Limpa antes de lançar.
+        .env_remove("LD_LIBRARY_PATH")
+        .env_remove("LD_PRELOAD")
+        .env_remove("APPDIR")
+        .env_remove("APPIMAGE")
         .spawn()
         .map_err(|e| format!("Não consegui abrir o Unity ({}): {}", unity.display(), e))?;
     Ok(json!({
